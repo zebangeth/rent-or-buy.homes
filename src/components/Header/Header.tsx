@@ -22,9 +22,9 @@ export default function Header({ currentLanguage = "en", onLanguageChange }: Hea
   ];
 
   return (
-    <header className="mb-10 border-b border-gray-200 pb-6">
+    <header className="mb-8">
       <div className="flex justify-between items-start mb-4">
-        <div>
+        <div className="pl-1">
           <h1 className="text-3xl sm:text-3xl lg:text-4xl font-bold text-dark-800 inline-block">
             <span className="font-medium text-dark-500">{t('header.title.prefix')}</span>
             <span className="text-primary-600">{t('header.title.buy')}</span>
@@ -67,7 +67,7 @@ export default function Header({ currentLanguage = "en", onLanguageChange }: Hea
           </a>
         </div>
       </div>
-      <p className="text-dark-500 max-w-2xl text-sm sm:text-base">{t('header.description')}</p>
+      <p className="pl-1 text-dark-500 max-w-2xl text-sm sm:text-base">{t('header.description')}</p>
     </header>
   );
 }

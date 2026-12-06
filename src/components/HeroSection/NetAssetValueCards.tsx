@@ -1,112 +1,110 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useApp } from "../../contexts";
 import { useCalculations } from "../../hooks/useCalculations";
 import { formatCurrency } from "../../lib/inputUtils";
 
+interface ScenarioCardProps {
+  title: string;
+  netWorth: string;
+  caption: string;
+  children: ReactNode;
+  iconClass: string;
+  isWinner: boolean;
+  aheadLabel: string;
+  winnerClass: string;
+}
+
+function ScenarioCard({ title, netWorth, caption, children, iconClass, isWinner, aheadLabel, winnerClass }: ScenarioCardProps) {
+  return (
+    <div
+      className={`rounded-xl bg-white p-5 ring-1 transition-shadow ${
+        isWinner ? `${winnerClass} shadow-sm` : "ring-dark-200/70"
+      }`}
+    >
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2 text-sm font-semibold text-dark-700">
+          <i className={`fas ${iconClass}`} aria-hidden="true"></i>
+          {title}
+        </div>
+        {isWinner && (
+          <span className="rounded-full bg-dark-900 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
+            {aheadLabel}
+          </span>
+        )}
+      </div>
+
+      <div className="mt-3 text-3xl font-bold tracking-tight text-dark-900 tabular-nums">{netWorth}</div>
+      <div className="mt-0.5 text-xs text-dark-500">{caption}</div>
+
+      <div className="mt-4 space-y-1.5 border-t border-dark-100 pt-3 text-sm leading-relaxed text-dark-600">
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function NetAssetValueCards() {
   const { t, i18n } = useTranslation();
   const { state } = useApp();
-  const { buyInputs, appSettings } = state;
+  const { appSettings } = state;
   const calculations = useCalculations();
 
-  // Get the calculation for the target year
   const targetResult = calculations.getResultsForYear(appSettings.projectionYears);
   const comparison = calculations.getNetWorthComparison(appSettings.projectionYears, state.appSettings.showCashOut);
+  const buyWins = comparison.buy > comparison.rent;
 
-  // Use calculation data if available, otherwise use fallback values
-  const buyData = {
-    netWorth: comparison.buy,
-    propertyValue: targetResult?.buy.propertyValue ?? 0,
-    mortgageBalance: targetResult?.buy.remainingMortgageBalance ?? 0,
-    additionalInvestmentPortfolio: targetResult?.buy.additionalInvestmentPortfolio ?? 0,
-    additionalInvestmentCostBasis: targetResult?.buy.additionalInvestmentCostBasis ?? 0,
-  };
+  // Chinese uses 万 (10,000) as the unit
+  const fmt = (amount: number) => (i18n.language === "zh" ? `${(amount / 10000).toFixed(0)}万` : formatCurrency(amount));
 
-  const rentData = {
-    netWorth: comparison.rent,
-    initialInvestment: (buyInputs.propertyPrice * buyInputs.downPaymentPercentage) / 100,
-    totalInvested: targetResult?.rent.totalCashInvestedSoFar ?? 0,
-    portfolioValue: targetResult?.rent.portfolioValueEndOfYear ?? 0,
-  };
+  const caption = `${t("hero.netWorth.netWorthIn")} ${appSettings.projectionYears} ${t("hero.netWorth.years")}`;
 
-  // Format currency based on language
-  const formatLocalizedCurrency = (amount: number) => {
-    if (i18n.language === "zh") {
-      // For Chinese, use 万 (10,000) as unit
-      const wan = amount / 10000;
-      return `${wan.toFixed(0)}万`;
-    } else {
-      // For English, use existing formatCurrency
-      return formatCurrency(amount);
-    }
-  };
+  const sidePortfolio = targetResult?.buy.additionalInvestmentPortfolio ?? 0;
+  const num = (amount: number, color: string) => (
+    <span className={`font-semibold tabular-nums ${color}`}>{fmt(amount)}</span>
+  );
 
   return (
     <>
-      {/* Buy Option */}
-      <div className="bg-white rounded-xl p-4 shadow-sm border-l-4 border-primary-500">
-        <div className="flex items-center mb-4">
-          <i className="fas fa-home text-primary-500 mr-2"></i>
-          <span className="font-semibold text-primary-700">{t("hero.netWorth.buyTitle")}</span>
-        </div>
-
-        {/* Main Net Worth Display */}
-        <div className="text-center mb-2 p-2 bg-primary-50 rounded-lg">
-          <div className="text-xs text-primary-600 font-medium mb-1">
-            {t("hero.netWorth.netWorthIn")} {appSettings.projectionYears} {t("hero.netWorth.years")}
-          </div>
-          <div className="text-2xl font-bold text-primary-600">{formatLocalizedCurrency(buyData.netWorth)}</div>
-        </div>
-
-        {/* Breakdown */}
-        <div className="space-y-2 text-sm">
-          <div className="text-dark-500">
-            {t("hero.netWorth.buyExplanation.youOwn")}{" "}
-            <span className="font-bold text-primary-700">{formatLocalizedCurrency(buyData.propertyValue)}</span>{" "}
-            {t("hero.netWorth.buyExplanation.homeAndOwe")}{" "}
-            <span className="font-bold text-red-700">{formatLocalizedCurrency(buyData.mortgageBalance)}</span>{" "}
-            {t("hero.netWorth.buyExplanation.onMortgage")}
-          </div>
-          {buyData.additionalInvestmentPortfolio > 0 && (
-            <div className="text-dark-500">
-              {t("hero.netWorth.buyExplanation.alsoInvested")}{" "}
-              <span className="font-bold text-primary-700">
-                {formatLocalizedCurrency(buyData.additionalInvestmentCostBasis)}
-              </span>{" "}
-              {t("hero.netWorth.buyExplanation.nowWorth")}{" "}
-              <span className="font-bold text-primary-700">
-                {formatLocalizedCurrency(buyData.additionalInvestmentPortfolio)}
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Rent Option */}
-      <div className="bg-white rounded-xl p-4 shadow-sm border-l-4 border-secondary-500">
-        <div className="flex items-center mb-4">
-          <i className="fas fa-chart-line text-secondary-500 mr-2"></i>
-          <span className="font-semibold text-secondary-700">{t("hero.netWorth.rentTitle")}</span>
-        </div>
-
-        {/* Main Net Worth Display */}
-        <div className="text-center mb-2 p-2 bg-secondary-50 rounded-lg">
-          <div className="text-xs text-secondary-600 font-medium mb-1">
-            {t("hero.netWorth.netWorthIn")} {appSettings.projectionYears} {t("hero.netWorth.years")}
-          </div>
-          <div className="text-2xl font-bold text-secondary-600">{formatLocalizedCurrency(rentData.netWorth)}</div>
-        </div>
-
-        {/* Breakdown */}
-        <div className="space-y-2 text-sm">
-          <div className="text-dark-500">
-            {t("hero.netWorth.rentExplanation.youInvested")}{" "}
-            <span className="font-bold text-secondary-700">{formatLocalizedCurrency(rentData.totalInvested)}</span>{" "}
-            {t("hero.netWorth.rentExplanation.nowWorth")}{" "}
-            <span className="font-bold text-secondary-700">{formatLocalizedCurrency(rentData.portfolioValue)}</span>
-          </div>
-        </div>
-      </div>
+      <ScenarioCard
+        title={t("hero.netWorth.buyTitle")}
+        netWorth={fmt(comparison.buy)}
+        caption={caption}
+        iconClass="fa-home text-primary-500"
+        isWinner={buyWins}
+        winnerClass="ring-primary-300"
+        aheadLabel={t("hero.netWorth.ahead")}
+      >
+        <p>
+          {t("hero.netWorth.buyExplanation.youOwn")} {num(targetResult?.buy.propertyValue ?? 0, "text-primary-700")}{" "}
+          {t("hero.netWorth.buyExplanation.homeAndOwe")}{" "}
+          {num(targetResult?.buy.remainingMortgageBalance ?? 0, "text-red-600")}{" "}
+          {t("hero.netWorth.buyExplanation.onMortgage")}
+        </p>
+        {sidePortfolio > 0 && (
+          <p>
+            {t("hero.netWorth.buyExplanation.alsoInvested")}{" "}
+            {num(targetResult?.buy.additionalInvestmentCostBasis ?? 0, "text-primary-700")}{" "}
+            {t("hero.netWorth.buyExplanation.nowWorth")} {num(sidePortfolio, "text-primary-700")}
+          </p>
+        )}
+      </ScenarioCard>
+      <ScenarioCard
+        title={t("hero.netWorth.rentTitle")}
+        netWorth={fmt(comparison.rent)}
+        caption={caption}
+        iconClass="fa-chart-line text-secondary-500"
+        isWinner={!buyWins}
+        winnerClass="ring-secondary-300"
+        aheadLabel={t("hero.netWorth.ahead")}
+      >
+        <p>
+          {t("hero.netWorth.rentExplanation.youInvested")}{" "}
+          {num(targetResult?.rent.totalCashInvestedSoFar ?? 0, "text-secondary-700")}{" "}
+          {t("hero.netWorth.rentExplanation.nowWorth")}{" "}
+          {num(targetResult?.rent.portfolioValueEndOfYear ?? 0, "text-secondary-700")}
+        </p>
+      </ScenarioCard>
     </>
   );
 }

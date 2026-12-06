@@ -33,11 +33,16 @@ export default function ConclusionBadge() {
   return (
     <div
       className={`${
-        isBuyBetter ? "bg-primary-600" : "bg-secondary-600"
-      } text-white px-4 py-2 rounded-lg inline-block mb-4`}
+        isBuyBetter
+          ? "bg-primary-50 text-primary-800 ring-primary-200"
+          : "bg-secondary-50 text-secondary-800 ring-secondary-200"
+      } inline-flex rounded-xl sm:rounded-full px-4 py-1.5 mb-5 ring-1 ring-inset`}
     >
-      <div className="flex items-center font-bold">
-        <i className="fas fa-trophy mr-2"></i>
+      <div className="flex items-center gap-2 text-sm sm:text-base font-semibold tabular-nums">
+        <i
+          className={`fas fa-trophy text-sm ${isBuyBetter ? "text-primary-600" : "text-secondary-600"}`}
+          aria-hidden="true"
+        ></i>
         <span>
           {i18n.language === "zh"
             ? `${isBuyBetter ? t("hero.conclusion.buying") : t("hero.conclusion.renting")}相比${

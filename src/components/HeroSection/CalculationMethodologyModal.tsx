@@ -60,7 +60,7 @@ export default function CalculationMethodologyModal({ isOpen, onClose }: Calcula
           </div>
 
           {/* Core Principle */}
-          <div className="bg-primary-50 border-l-4 border-primary-500 p-4 rounded">
+          <div className="bg-primary-50 ring-1 ring-inset ring-primary-100 p-4 rounded-lg">
             <h3 className="font-semibold text-lg mb-2 text-gray-900">
               {t('hero.methodology.corePrinciple.title')}
             </h3>
@@ -194,7 +194,7 @@ export default function CalculationMethodologyModal({ isOpen, onClose }: Calcula
           </div>
 
           {/* Key Takeaway */}
-          <div className="bg-secondary-50 border-l-4 border-secondary-500 p-4 rounded">
+          <div className="bg-secondary-50 ring-1 ring-inset ring-secondary-100 p-4 rounded-lg">
             <h3 className="font-semibold text-lg mb-2 text-gray-900">
               {t('hero.methodology.keyTakeaway.title')}
             </h3>

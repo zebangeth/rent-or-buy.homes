@@ -62,7 +62,8 @@
       "rentExplanation": {
         "youInvested": "你累计投资了",
         "nowWorth": "，现在价值"
-      }
+      },
+      "ahead": "领先"
     },
     "cta": {
       "editInputs": "编辑输入参数"
@@ -213,7 +214,7 @@
     }
   },
   "footer": {
-    "copyright": "© 2025 买房vs租房财务计算器",
+    "copyright": "© 2026 买房vs租房财务计算器",
     "dataCreditsPrefix": "特别感谢 ",
     "dataCreditsSuffix": " 提供湾区房价数据支持"
   }

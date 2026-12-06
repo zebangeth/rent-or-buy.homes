@@ -18,11 +18,7 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl bg-white shadow-sm border border-gray-100 transition-all duration-200;
-  }
-
-  .card:hover {
-    @apply -translate-y-1 shadow-lg;
+    @apply rounded-2xl bg-white shadow-sm border border-dark-200/70;
   }
 
   .glow-primary {

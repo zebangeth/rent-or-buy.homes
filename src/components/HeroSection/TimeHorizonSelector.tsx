@@ -24,18 +24,18 @@ export default function TimeHorizonSelector() {
 
   return (
     <div className="mb-6">
-      <div className="flex items-center space-x-3 mb-3">
-        <span className="text-sm font-medium text-dark-600">{t('hero.timeHorizon.label')}</span>
-        <div className="flex bg-gray-100 rounded-lg p-1" role="group" aria-label={t('hero.timeHorizon.label')}>
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+        <span className="text-sm font-medium text-dark-500">{t('hero.timeHorizon.label')}</span>
+        <div className="flex bg-dark-100 rounded-lg p-1" role="group" aria-label={t('hero.timeHorizon.label')}>
           {TIME_HORIZON_OPTIONS.map(({ years, key }) => (
             <button
               key={years}
               onClick={() => handleYearChange(years)}
               aria-pressed={currentYears === years}
-              className={`px-3 py-1 text-sm font-medium rounded-md transition focus:outline-none ${
+              className={`px-2.5 sm:px-3 py-1 text-sm font-medium whitespace-nowrap rounded-md transition focus:outline-none ${
                 currentYears === years
-                  ? "bg-dark-800 text-white"
-                  : "text-dark-600 hover:bg-gray-200 active:bg-gray-300"
+                  ? "bg-dark-900 text-white shadow-sm"
+                  : "text-dark-600 hover:bg-dark-200 active:bg-dark-300"
               }`}
             >
               {t(`hero.timeHorizon.options.${key}`)}

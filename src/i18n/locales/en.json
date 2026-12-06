@@ -65,7 +65,8 @@
       "rentExplanation": {
         "youInvested": "You have invested",
         "nowWorth": "and now it's worth"
-      }
+      },
+      "ahead": "Ahead"
     },
     "cta": {
       "editInputs": "Edit My Inputs"
@@ -216,7 +217,7 @@
     }
   },
   "footer": {
-    "copyright": "© 2025 Buy vs. Rent Financial Calculator",
+    "copyright": "© 2026 Buy vs. Rent Financial Calculator",
     "dataCreditsPrefix": "Special thanks to ",
     "dataCreditsSuffix": " for Bay Area housing data support"
   }

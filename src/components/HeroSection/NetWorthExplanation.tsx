@@ -41,25 +41,25 @@ export default function NetWorthExplanation() {
 
   return (
     <>
-      <p className="text-xl md:text-2xl leading-relaxed text-dark-800 mb-1 font-medium">
+      <p className="text-xl md:text-2xl leading-snug text-dark-700 mb-3 tracking-tight">
         {i18n.language === "zh"
-          ? <>如果你今天购买一套价值<span className="font-bold text-primary-700">{formatLocalizedCurrency(buyInputs.propertyPrice)}</span>的房子（首付{buyInputs.downPaymentPercentage}%），经过{appSettings.projectionYears}年增值到<span className="font-bold text-primary-700">{formatLocalizedCurrency(futureHomeValue)}</span>，你的净资产将达到<span className="font-bold text-primary-700 border-b-2 border-primary-300">{formatLocalizedCurrency(buyNetWorth)}</span>。</>
+          ? <>如果你今天购买一套价值<span className="font-semibold text-primary-700 tabular-nums">{formatLocalizedCurrency(buyInputs.propertyPrice)}</span>的房子（首付{buyInputs.downPaymentPercentage}%），经过{appSettings.projectionYears}年增值到<span className="font-semibold text-primary-700 tabular-nums">{formatLocalizedCurrency(futureHomeValue)}</span>，你的净资产将达到<span className="font-semibold text-primary-700 tabular-nums">{formatLocalizedCurrency(buyNetWorth)}</span>。</>
           : `${t("hero.explanation.buyPrefix")} ${formatLocalizedCurrency(buyInputs.propertyPrice)} ${t("hero.explanation.buyMiddle")} ${buyInputs.downPaymentPercentage}% ${t("hero.explanation.buyDownPayment")} `}
         {i18n.language !== "zh" && (
           <>
-            <span className="font-bold text-primary-700">{formatLocalizedCurrency(futureHomeValue)}</span>{" "}
-            {t("hero.explanation.buyMiddle2")} <span className="font-bold">{appSettings.projectionYears}</span> {t("hero.explanation.buySuffix")}{" "}
-            <span className="font-bold text-primary-700 border-b-2 border-primary-300">{formatLocalizedCurrency(buyNetWorth)}</span>.
+            <span className="font-semibold text-primary-700 tabular-nums">{formatLocalizedCurrency(futureHomeValue)}</span>{" "}
+            {t("hero.explanation.buyMiddle2")} <span className="font-semibold text-dark-900">{appSettings.projectionYears}</span> {t("hero.explanation.buySuffix")}{" "}
+            <span className="font-semibold text-primary-700 tabular-nums">{formatLocalizedCurrency(buyNetWorth)}</span>.
           </>
         )}
       </p>
 
-      <p className="text-xl md:text-2xl leading-relaxed text-dark-800 mb-5 font-medium">
+      <p className="text-xl md:text-2xl leading-snug text-dark-700 mb-6 tracking-tight">
         {i18n.language === "zh"
-          ? <>如果你每月支付{formatRent(rentInputs.currentMonthlyRentAmount)}租金并投资差额，你的净资产将达到<span className="font-bold text-secondary-700 border-b-2 border-secondary-300">{formatLocalizedCurrency(rentNetWorth)}</span>。</>
+          ? <>如果你每月支付{formatRent(rentInputs.currentMonthlyRentAmount)}租金并投资差额，你的净资产将达到<span className="font-semibold text-secondary-700 tabular-nums">{formatLocalizedCurrency(rentNetWorth)}</span>。</>
           : `${t("hero.explanation.rentPrefix")} ${formatRent(rentInputs.currentMonthlyRentAmount)}${t("hero.explanation.rentSuffix")}, `}
         {i18n.language !== "zh" && (
-          <span className="font-bold text-secondary-700 border-b-2 border-secondary-300">
+          <span className="font-semibold text-secondary-700 tabular-nums">
             {formatLocalizedCurrency(rentNetWorth)}
           </span>
         )}

@@ -14,9 +14,9 @@ export default function HeroSection() {
 
   return (
     <div className="mb-10">
-      <div className="card bg-gradient-to-r from-primary-50 to-secondary-50 p-8 border border-gray-200 relative overflow-hidden">
+      <div className="card p-6 sm:p-8 relative overflow-hidden">
         {/* Main Content */}
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
           {/* Explanation Section */}
           <div className="flex-1">
             <ConclusionBadge />
@@ -29,7 +29,7 @@ export default function HeroSection() {
             <div className="mb-5">
               <button
                 onClick={() => setIsMethodologyModalOpen(true)}
-                className="text-left hover:bg-white hover:bg-opacity-50 rounded px-2 py-1.5 transition-all group flex items-center gap-2 focus:outline-none"
+                className="text-left -ml-2 hover:bg-dark-50 rounded-md px-2 py-1.5 transition-all group flex items-center gap-2 focus:outline-none"
               >
                 <svg className="w-4 h-4 text-primary-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -44,7 +44,7 @@ export default function HeroSection() {
           </div>
 
           {/* Net Asset Value Breakdown */}
-          <div className="lg:w-1/3 space-y-4">
+          <div className="lg:w-[34%] space-y-3">
             <NetAssetValueCards />
           </div>
         </div>
